@@ -1,0 +1,28 @@
+{
+    "programs": [
+		{
+            "program": "prg/joy64.prg",
+            "description": "N64 JOYSTICK TEST"
+        },
+        {
+            "program": "prg/uploader.prg",
+            "description": "PARALLEL UPLOADER"
+        },
+        {
+            "program": "prg/uploader_serial.prg",
+            "description": "SERIAL UPLOADER"
+        },
+        {
+            "program": "prg/test6522.prg",
+            "description": "USERPORT 6522 TEST"
+        },
+        {
+            "program": "prg/test8255.prg",
+            "description": "USERPORT I8255 TEST"
+        },
+        {
+            "program": "prg/testmoooz.prg",
+            "description": "USERPORT DIGIMOOOZ TEST"
+        }
+    ]
+}

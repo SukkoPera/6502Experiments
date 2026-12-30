@@ -1,3 +1,6 @@
 [submodule "wic64-library"]
 	path = wic64-library
 	url = https://github.com/SukkoPera/wic64-library.git
+[submodule "exomizer"]
+	path = exomizer
+	url = https://github.com/SukkoPera/exomizer.git

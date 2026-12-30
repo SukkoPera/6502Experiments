@@ -1,0 +1,56 @@
+{
+    "title": "LITTLESIXTEEN SOFTWARE PACK",
+    "programs": [
+        {
+            "program": "prg/p4wlatest.prg",
+            "description": "PLUS4WORLD LATEST RELEASES"
+        },
+        {
+            "program": "https://github.com/0cjs/cbm-filebrowser/raw/refs/heads/master/programs/fb16",
+            "description": "CBM FILEBROWSER",
+            "sha1sum": "328c02def80702c5e224e91404c1ab1428e55a10"
+        },
+		{
+            "program": "prg/directory_browser_v1_2.prg",
+            "description": "DIRECTORY BROWSER"
+        },
+        {
+            "program": "https://github.com/graham-it/DirBrowser/raw/refs/heads/main/bin/db264",
+            "description": "NEW DIRECTORY BROWSER",
+            "sha1sum": "cb9cb390b940834e6f289601db5fea199394f697"
+        },
+		{
+            "program": "prg/anykey-c16.prg",
+            "description": "ANYKEY C16"
+        },
+		{
+            "program": "https://plus4world.com/dl/utils/j/joystick-testprogramm.prg",
+            "description": "JOYSTICK TESTPROGRAMM",
+            "sha1sum": "6be39a8c06e779fe15cf02eadb5518c3002412d9",
+            "compress": true
+        },
+		{
+            "program": "prg/siztest.prg",
+            "description": "SIZ'S MEMORY TEST"
+        },
+		{
+            "program": "prg/fp7config.prg",
+            "description": "FPGATED CONFIG TOOL"
+        },
+		{
+            "program": "http://c64.rulez.org/pub/plus4/Tools/Misc/TV-monoszkop_Generator.prg",
+            "description": "TV MONOSZKOP GENERATOR",
+            "sha1sum": "cce60a6c05958c4059ddcdf0a31a1618b97984dc"
+        },
+		{
+            "program": "https://plus4world.com/dl/utils/t/the_color_table.prg",
+            "description": "THE COLOR TABLE",
+            "sha1sum": "13ae015c02c74481d16315fe83fe5072c5daa372"
+		},
+        {
+            "program": "https://plus4world.com/dl/utils/t/turbo_tape_64k.prg",
+            "description": "TURBO TAPE 64K",
+            "sha1sum": "7f4909c4bb3fcd24a46c739b3ea45c5d0fe3695c"
+        }
+    ]
+}
