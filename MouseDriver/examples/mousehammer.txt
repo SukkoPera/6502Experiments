@@ -1,0 +1,50 @@
+!--------------------------------------------------
+!- mousehammer game - hit the balls with mouse
+!- 2025. március 2., vasárnap 21:57:36
+!- Import of : 
+!- c:\users\bszggg\documents\newproject\mousehammer.prg
+!- Unexpanded VIC20 / C16 / Plus4
+!--------------------------------------------------
+10 scnclr
+20 char,13,2,"mouse hammer"
+30 char,2,4,"hit the bubbles with mouse"
+40 char,2,5,"need 5 point!"
+50 char,13,7,"press any key"
+60 char,12,8," or mouse button"
+70 char,19,9," to begin!"
+80 geta$
+90 if(peek(1072)=0andlen(a$)=0)then80
+100 scnclr:gosub 420
+110 xa=0:ya=0:st$=ti$:po=0:pr=0:t$=ti$
+120 pr=b
+130 if t$<>ti$ then goto230
+140 x=peek(1070):y=peek(1071)
+150 b=peek(1072)
+160 ifx=xaandy=yaandb=128andpr=0then280
+170 goto 120
+180 poke 3072+ya*40+xa,32
+190 ya=int(rnd(1)*10):xa=int(rnd(1)*10)
+200 poke 3072+ya*40+xa,81
+210 return
+230 gosub 180
+240 t$=ti$
+250 char,1,24,str$(val(ti$)-val(st$))
+260 char,10,24,str$(po)
+270 goto 120
+280 poke 3072+ya*40+xa,32
+290 po=po+1
+300 ifpo<>5then120
+310 fori=0to500:nexti
+320 print"{clear}{down}result":print"points:";po
+330 print"time:";val(ti$)-val(st$);"sec"
+340 print"{down}again? y/n or left/right"
+350 geta$:b=peek(1072)
+360 if(b=0andlen(a$)=0)then350
+370 ifa$="y"then10
+380 ifa$="n"thenend
+390 ifb=128then10
+400 ifb=32thenend
+410 goto 320
+420 fori=0to9:char,10,i,"x":nexti
+430 char,0,10,"xxxxxxxxxxx"
+440 return

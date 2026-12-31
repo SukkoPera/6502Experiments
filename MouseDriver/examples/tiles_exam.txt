@@ -1,0 +1,102 @@
+!- If you add a new tile to data rows, need to set the tn% variable too!
+
+100 rem tile dnd tiles example
+110 ae=-1: rem actual element - mozgatott tile indexe
+120 dim tt%(5): rem temp tile - arra, amit epp mozgatunk ideiglenes tar
+1000 rem make tiles
+1005 tn%= 7 :rem tile number - number of tiles-1, mert ez az indexeles vege szam
+1010 dim tp%(tn%,5):rem tilepos - Az a tomb, ami a data sorok elso 5 (0-4 index) erteke
+1020 dim tv$(tn%):rem tileval - az utolso ertek (5. index)
+1040 for i =0 to tn%
+1050 for x=0to4:readtp%(i,x):nextx
+1060 read tv$(i)
+1070 next i
+!-tile definition: tileid, x coordinata, Y coordinata, width, height, content of tile
+1075 rem tileid,x,y,w,h,"content"
+1080 data 0,9,9,3,3,"0CIB0BJ{192}K"
+1090 data 1,2,1,3,3,"1{183}P{180}1{167}L{175}{186}"
+1100 data 2,8,2,3,2,"2{183}PL{175}{186}"
+1110 data 3,12,5,3,1,"3text"
+1120 data 4,29,4,2,3,"4IBBJK"
+1130 data 5,34,6,3,3,"5{183}P{180}5{170}L{175}{186}"
+1135 data 6,14,10,9,7,"6{183*7}P{180}{space*2}big{space*2}{170}{180}example{170}{180}{space*7}{170}{180} move{space*2}{170}{180}{space*3}me! {170}L{175*7}{186}"
+1136 data 7,1,8,9,7,"6{183*7}P{180}{space*2}big{space*2}{170}{180}example{170}{180}{space*7}{170}{180} move{space*2}{170}{180}{space*3}me! {170}L{175*7}{186}"
+!-start
+1140 scnclr
+1150 gosub 2000 !- display
+1160 goto 4000 !-program cycle
+
+2000 rem display
+2010 for i = 0 to tn%
+2020 le=len(tv$(i))/tp%(i,4)
+2030 for j = 0 to tp%(i,4)-1
+2040 char 1,tp%(i,1),tp%(i,2)+j, mid$(tv$(i),j*le+1,le)
+2050 nextj
+2060 nexti
+2070 return
+
+3000 rem click check
+3010 for i=tn% to 0 step -1
+3020 if tp%(i,1)<=xandx<=tp%(i,1)+tp%(i,3)-1 then:goto3025
+3022 goto 3030
+3025 if tp%(i,2)<=yandy<=tp%(i,2)+tp%(i,4)-1 then:goto3050
+3030 next i
+3040 return
+3050 n=i
+
+3200 rem tile top up
+3210 if n=tn% then return
+3220 for i=0 to 4:tt(i)=tp%(n,i):next
+3230 tc$=tv$(n)
+3240 for i = n to tn%-1
+3250 tv$(i) = tv$(i+1)
+3260 for i2=0 to 4:tp%(i,i2)=tp%(i+1,i2):next
+3270 next i
+3280 for i=0 to 4:tp%(tn%,i)=tt(i):next
+3290 tv$(tn%)=tc$
+3300 return
+
+4000 rem program cycle
+4010 xl=xc:yl=yc:b3=b1:rem:b4=b2 x,y last
+4020 xc=peek(1070)
+4030 yc=peek(1071)
+4040 b=peek(1072)
+4050 b1=sgn(band128)
+4080 if b1=1 and b3=0 then goto 4300
+4100 if b1=1 and ae>-1 then goto 4500
+4120 if b1=0 and b3=1 and ae>-1 then goto 4800
+4140 goto 4010
+
+4300 rem drag checking
+4310 x=xc:y=yc:gosub3010
+4320 if i=-1 goto 4010
+4330 ae=tn%
+4340 le=len(tv$(i))/tp%(i,4)
+4350 for j = 0 to tp%(i,4)-1
+4360 char 1,tp%(i,1),tp%(i,2)+j, mid$(tv$(i),j*le+1,le)
+4370 nextj
+4380 goto 4010
+
+4500 rem move
+4510 if tp%(tn%,1)=xc and tp%(tn%,2)=yc then goto 4010
+!-Clear the old position
+4520 le=len(tv$(tn%))/tp%(tn%,4)
+4532 s$="":for i=1 to le:s$=s$+" ":next
+4540 for j = 0 to tp%(tn%,4)-1
+4550 char 1,tp%(tn%,1),tp%(tn%,2)+j,s$:rem ures feltoltes
+4560 nextj
+!-check to don't move out from screen
+4570 iftp%(tn%,3)+xc<39thentp%(tn%,1)=xc:elsetp%(tn%,1)=39-tp%(tn%,3)
+4580 iftp%(tn%,4)+yc<25thentp%(tn%,2)=yc:elsetp%(tn%,2)=25-tp%(tn%,4)
+!-draw the new
+4690 le=len(tv$(tn%))/tp%(tn%,4)
+4700 for j = 0 to tp%(tn%,4)-1
+4710 char 1, tp%(tn%,1), tp%(tn%,2)+j, mid$(tv$(tn%),j*le+1,le)
+4720 nextj
+4730 goto 4010
+
+4800 rem drop
+4810 rem scnclr
+4820 gosub 2000
+4830 ae=-1
+4840 goto 4010

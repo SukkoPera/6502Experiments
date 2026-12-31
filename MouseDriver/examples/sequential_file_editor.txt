@@ -1,0 +1,122 @@
+!--------------------------------------------------
+!- Sequential file editor in BASIC
+!- 2024. április 3., szerda 19:45:12
+!- Import of : 
+!- c:\del\sequential_file_editor.prg
+!- Unexpanded VIC20 / C16 / Plus4
+!--------------------------------------------------
+10 z$=chr$(20):a=3000:ifpeek(56)<64thena=100
+20 dima$(a):print"{clear}"chr$(14)chr$(8);:open1,0,0:v=203:ifpeek(771)=164thenv=212
+30 li$="{163*40}"
+40 print"{space*8}Sequential File Editor":printli$"{down*3}"
+50 print"Enter the name of the file you wish to{space*2}edit and press RETURN{down*2}"
+60 print">";:input#1,fi$:print"{down}":fi$=left$(fi$,16)
+70 print"filename is "chr$(34)fi$chr$(34):print"{down}Is this correct? (y/n) y{left}";
+80 input#1,a$:print:iflen(a$)=0thenprint"{up}":goto80
+90 a$=left$(a$,1):ifa$="y"thenprint:goto110
+100 run
+110 print"Disk Drive # (8-10) 8{left}";:input#1,a$:dr=int(val(a$))
+120 ifdr<8ordr>10thenprint:printspc(22)"{up}{space*7}{up}":goto110
+130 print"{clear}{space*2}Reading "chr$(34)fi$chr$(34):printli$
+140 f2$=fi$+",s,r":ln=1:print"{space*2}1 : ";
+150 open8,dr,8,f2$:get#8,a$
+160 ifst<>0thenprint"File Not Found":gosub1150:gosub1140:run
+170 goto190
+180 get#8,a$
+190 ifa$<>chr$(13)thena$(ln)=a$(ln)+a$
+200 ifst<>0thengosub1150:goto260
+210 ifa$=chr$(13)then230
+220 printa$;:goto180
+230 b$="":ifln<9thenb$=" "
+240 print:ln=ln+1:printb$;ln": ";:ifst<>0then260
+250 goto180
+260 close8:print"{clear}"spc(13)"Main Menu":printli$
+270 print"[1] List File":print"{down}[2] Edit Line":print"{down}[3] Insert Line"
+280 print"{down}[4] Delete Line":print"{down}[5] Re-Run Program"
+290 print"{down}[6] Re-Save File after Editing":print"{down}[7] Print File to Printer"
+300 print"{down}[8] Exit Program{down*2}"
+310 print"Enter your choice and press RETURN{down}"
+320 print">";:input#1,a$:a=int(val(a$)):ifa<1ora>8then260
+330 onagoto340,520,600,700,800,830,890,1000
+340 print"{clear}"spc(13)"List File":printli$
+350 print"Press (A) to abort or (SPACE) to pause"
+360 print"{down}({reverse on}W{reverse off})ith or With({reverse on}O{reverse off})ut line numbers? w{left}";
+370 input#1,a$:a$=left$(a$,1):ifa$<>"w"anda$<>"o"then370
+380 print"{down}":forr=1toln:ifa$="o"then410
+390 b$="":ifr<10thenb$=" "
+400 printb$;r": ";
+410 printa$(r)
+420 fort=1to100:next
+430 getc$:ifc$=""thennext:goto490
+440 ifc$="a"thenprint:print"{down}{reverse on}* Aborted *":goto490
+450 ifc$<>" "then430
+460 print"{reverse on}* Paused *"
+470 getc$:ifc$=""then470
+480 print"{up}{space*11}":print"{up}";:goto430
+490 print"{down}{space*2}Press any key for Main Menu"
+500 getc$:ifc$=""then500
+510 goto260
+520 print"{clear}"spc(13)"Edit Line":printli$:print"{down}Which line number to edit? ";
+530 input#1,a$:a=int(val(a$)):print
+540 ifa>0anda<=lnthen560
+550 print"{down}Bad line number":gosub1150:goto520
+560 print"{down} "a$(a):print"{down}Retype line or press RETURN{down}"
+570 print">";:gosub1040:print
+580 ift$=chr$(13)andp=0thenprint"{down}Un-changed":gosub1150:goto260
+590 print"{down}Changed":gosub1150:a$(a)=a$:goto260
+600 print"{clear}"spc(13)"Insert a line":printli$
+610 print"{down*2}Where should the line be inserted?{down}"
+620 print">";:input#1,a$:a=int(val(a$)):print
+630 ifa>0anda<=lnthen650
+640 print:print"Bad line number":gosub1150:goto600
+650 print"{down}What would you like that line to be?{space*4}(press RETURN to abort){down}"
+660 print">";:gosub1040
+670 ift$=chr$(13)andp=0then260
+680 forr=lntoastep-1:a$(r+1)=a$(r):next:ln=ln+1
+690 print:print"{down}Done":gosub1150:a$(a)=a$:goto260
+700 print"{clear}"spc(13)"Delete Line":printli$
+710 print"{down}Which line would you like to delete?{down}"
+720 print">";:input#1,a$:a=int(val(a$))
+730 ifa<1ora>lnthen700
+740 print:print:printa$(a):print"{down}Delete this line (y/n)? y{left}";
+750 input#1,a$:a$=left$(a$,1):print
+760 ifa$="y"then780
+770 print"{down}Not Deleted":gosub1150:goto260
+780 forr=atoln:a$(r)=a$(r+1):next:ln=ln-1:print"{down}Deleted"
+790 gosub1150:goto260
+800 print:print"{down}Are you sure (y/n)? y{left}";:input#1,a$:a$=left$(a$,1)
+810 ifa$="y"thenrun
+820 goto260
+830 print"{clear}"spc(12)"Re-Save File":printli$
+840 print"{down}Enter the file name":print"('*' for same name as before){down}"
+850 f3$=fi$:print">";:input#1,a$:ifa$<>"*"thenf3$=a$
+860 open15,dr,15,"s0:"+f3$:close15:f4$="0:"+f3$+",s,w":open8,dr,8,f4$
+870 print"{down*2}":forr=1toln:print"Line: "r"{up}":print#8,a$(r):next
+880 close8:print:print:print"Done":gosub1150:goto260
+890 print"{clear}"spc(13)"Printing File":printli$
+900 print"{down}How many lines per page does your paper"
+910 print"have? (0 = Continuous printing){down}"
+920 print">";:input#1,lp:ll=0:iflp<0orlp<>int(lp)then890
+930 print:print:print"Press (Space) to print or 'A' to abort"
+940 geta$:ifa$="a"then260
+950 ifa$=" "then970
+960 goto940
+970 open9,4,7:forr=1to5:print#9:next:forr=1toln:print#9,a$(r)
+980 ll=ll+1:ifll=lp-10thenfort=1to10:print#9:next:ll=0
+990 next:print#9:close9:goto260
+1000 print:print"{down}Are you sure (y/n)? y{left}";
+1010 input#1,a$:a$=left$(a$,1):ifa$="y"thenprint"{clear}":end
+1020 goto260
+1030 rem return as a$
+1040 p=0:a$=""
+1050 printchr$(166)chr$(157);
+1060 gett$:ift$=""or(t$=chr$(24)anda$="")then1060
+1070 print" "chr$(157);
+1080 ift$=z$andlen(a$)>0thena$=left$(a$,len(a$)-1):printt$;:p=p-1:goto1050
+1090 ift$=chr$(24)thenforz=1tolen(a$):printz$;:next:goto1040
+1100 ift$=chr$(13)thenprintt$:return
+1110 if(asc(t$)and127)<32then1050
+1120 ifp>253then1050
+1130 printt$;:a$=a$+t$:pokev,0:p=p+1:goto1050
+1140 open15,8,15:input#15,a$,b$,c$,d$:close15:return
+1150 forr=1to1000:next:return
