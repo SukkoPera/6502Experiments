@@ -2,7 +2,7 @@
     "title": "LITTLESIXTEEN SOFTWARE PACK",
     "programs": [
         {
-            "program": "prg/p4wlatest.prg",
+            "program": "https://plus4world.com/dl/utils/p/plus4world_latest_releases_0.1.0.prg",
             "description": "PLUS4WORLD LATEST RELEASES"
         },
         {
@@ -10,18 +10,10 @@
             "description": "CBM FILEBROWSER",
             "sha1sum": "328c02def80702c5e224e91404c1ab1428e55a10"
         },
-		{
-            "program": "prg/directory_browser_v1_2.prg",
-            "description": "DIRECTORY BROWSER"
-        },
         {
             "program": "https://github.com/graham-it/DirBrowser/raw/refs/heads/main/bin/db264",
             "description": "NEW DIRECTORY BROWSER",
             "sha1sum": "cb9cb390b940834e6f289601db5fea199394f697"
-        },
-		{
-            "program": "prg/anykey-c16.prg",
-            "description": "ANYKEY C16"
         },
 		{
             "program": "https://plus4world.com/dl/utils/j/joystick-testprogramm.prg",
@@ -30,12 +22,8 @@
             "compress": true
         },
 		{
-            "program": "prg/siztest.prg",
+            "program": "https://plus4world.com/dl/utils/m/memory_test_20260114.prg",
             "description": "SIZ'S MEMORY TEST"
-        },
-		{
-            "program": "prg/fp7config.prg",
-            "description": "FPGATED CONFIG TOOL"
         },
 		{
             "program": "http://c64.rulez.org/pub/plus4/Tools/Misc/TV-monoszkop_Generator.prg",
