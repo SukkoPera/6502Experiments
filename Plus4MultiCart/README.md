@@ -1,13 +1,13 @@
 # Plus4MultiCart
 
-Plus4MultiCart is a tool to build your own 32 Kb multi-program cartridges for the Commodore 16, 116 and Plus/4.
+Plus4MultiCart is a toolkit to help you build your own 32 Kb multi-program cartridges for the Commodore 16, 116 and Plus/4.
 
 It is meant to be run on a PC. It was developed under Linux but should run anywhere a [Python interpreter](https://www.python.org/) and the [ACME assembler](https://sourceforge.net/projects/acme-crossass/) are available.
 
 ![Menu](img/menu.png)
 
 ## The Program List
-The starting point is the a JSON file, describing the contents of your multicart. You can have multiple ones, but the default one should be named `multicart.json`. Its contents should look like the following:
+The starting point is a JSON file, describing the contents of your multicart. You can have multiple ones, but the default one should be named `multicart.json`. Its contents should look like the following:
 
 ```
 {
@@ -26,11 +26,11 @@ The starting point is the a JSON file, describing the contents of your multicart
 }
 ```
 
-The **title** is arbitrary and will be shown at the top of the screen in the program selection menu.
+The `title` is arbitrary and will be shown at the top of the screen in the program selection menu.
 
-Other than that, the file shall contain a list of the programs to be included in the cartridge. The items of such list shall contain a **program** entry, ponting to the executable file, and a **description**, which will be shown in the program selection menu. As you can see, the program entry can either point to a local file or to a remote URL, which will be fetched automatically. Optionally, a **sha1sum** entry might also be present, containing the SHA-1 hash of the executable file, in order to make sure that it matches what was intended.
+Other than that, the file shall contain a list of the programs to be included in the cartridge. The items of such list shall contain a `program` entry, ponting to the executable file, and a `description`, which will be shown in the program selection menu. As you can see, the program entry can either point to a local file or to a remote URL, which will be fetched automatically. Optionally, a `sha1sum` entry might also be present, containing the SHA-1 hash of the executable file, in order to make sure that it matches what was intended.
 
-Another optional entry is **compress**, which shall be a boolean saying whether the program shall be [exomized](https://bitbucket.org/magli143/exomizer) or not, before being put into the cartridge. Not all programs will work when compressed, in particular, BASIC programs will not. By default (if no **compress** is specified), all non-BASIC programs will be compressed. Detection is based on some simple heuristics, so you might have to add the keyword from time to time.
+Another optional entry is `compress`, which shall be a boolean saying whether the program shall be [exomized](https://bitbucket.org/magli143/exomizer) or not, before being put into the cartridge. Not all programs will work when compressed, in particular, BASIC programs will not. By default (if `compress` is not specified), all non-BASIC programs will be compressed. Detection is based on some simple heuristics, so you might have to add the keyword from time to time.
 
 You can add as many program entries as you like, or rather, until you run out of ROM space.
 

@@ -45,7 +45,7 @@ parser.add_argument(
 
 # It looks like BASIC programs do not like to be exomized...
 def is_compressible (prog: Path):
-    sys_token = 0x9e				# Euristics: 0x9e -> We have a SYS as the first program line -> Likely ASM
+    sys_token = 0x9e				# Heuristics: 0x9e -> We have a SYS as the first program line -> Likely ASM
     with open(prog, "rb") as fp:
         b = fp.read(7)
         return b[6] == sys_token
@@ -72,7 +72,7 @@ def exomize (infile, outfile):
         print (e.stderr)
         raise
 
-def checkSize (size):
+def check_size (size):
     if size > last_address:
         print ("ERROR: Payload too large")
         sys.exit (10)
@@ -176,11 +176,11 @@ with open (args.input) as fin:
 
     # Actual payload name entries
     for i, program in enumerate (programs):
-        prog, desc, *_ = program.values ()
+        _, desc, *_ = program.values ()
         output.write (f"payload{i:02}_name:\t\t; ${totsz:04x}\n")
         output.write (f"\t!text \"{desc}\", $00\n")
         totsz += len (desc) + 1
-    output.write ("\n");
+    output.write ("\n")
 
     # Payloads
     total_payload_sz = 0
@@ -229,7 +229,7 @@ with open (args.input) as fin:
         else:
             print ("")
 
-        checkSize (end)
+        check_size (end)
         output.write (f"payload{i:02}_start:\t\t; ${start:04x}\n")
         if startOffset == 0:
             output.write (f'\t!binary "{filename.as_posix ()}"\n')
@@ -237,7 +237,7 @@ with open (args.input) as fin:
             output.write (f'\t!binary "{filename.as_posix ()}",, 2\n')
         output.write (f"payload{i:02}_end:\n")
         totsz = end
-    output.write ("\n");
+    output.write ("\n")
 
     spaceLeft = last_address - totsz
     output.write (f"; ${totsz:04x} - {spaceLeft} bytes available\n")
