@@ -18,6 +18,9 @@ CACHE_DIR = "tmp"
 # This is because some servers block the default Python user-agent
 USER_AGENT = "Mozilla/5.0"
 
+# Exomizer executable
+EXO_EXE = "exomizer"
+
 # Take these from the symbol list file
 payload_data_start = 0x8500
 payload_data_start_ext = 0x8020
@@ -47,10 +50,18 @@ def is_compressible (prog):
 		b = fp.read(7)
 		return b[6] == sys_token
 
+def find_exomizer ():
+	exo = shutil.which(EXO_EXE)
+	if exo:
+		print (f"Found exomizer binary: {exo}")
+	else:
+		print (f"Exomizer not found in path, compression will not be available")
+	return exo
+
 def exomize (infile, outfile):
 	try:
 		result = subprocess.run(
-			["exomizer", "level", "-M", "256", "-o", outfile, infile],
+			[EXO_EXE, "level", "-M", "256", "-o", outfile, infile],
 			check = True,
 			capture_output = True,
 			text = True
@@ -101,6 +112,9 @@ args = parser.parse_args ()
 if args.output is None:
 	args.output = os.path.splitext (args.input)[0] + ".inc"
 
+exo = find_exomizer ()
+can_compress = exo is not None
+
 with open (args.input) as fin:
 	cart = json.loads (fin.read ())	
 	output = io.StringIO ()
@@ -133,7 +147,9 @@ with open (args.input) as fin:
 				if sha1 != program["sha1sum"]:
 					raise RuntimeError(f"SHA1 checksum for {prog} does not match: found {sha1}, expecting {program['sha1sum']}")
 
-		if "compress" in program:
+		if not can_compress:
+			compress = False
+		elif "compress" in program:
 			# We have an explicit indication whether to compress or not
 			compress = program["compress"]
 		else:
@@ -179,7 +195,9 @@ with open (args.input) as fin:
 		if needs_fetching(prog):
 			prog = fetch(prog)
 
-		if "compress" in program:
+		if not can_compress:
+			compress = False
+		elif "compress" in program:
 			# We have an explicit indication whether to compress or not
 			compress = program["compress"]
 		else:
