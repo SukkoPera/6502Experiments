@@ -4,6 +4,8 @@ Plus4MultiCart is a tool to build your own 32 Kb multi-program cartridges for th
 
 It is meant to be run on a PC. It was developed under Linux but should run anywhere a [Python interpreter](https://www.python.org/) and the [ACME assembler](https://sourceforge.net/projects/acme-crossass/) are available.
 
+![Menu](img/menu.png)
+
 ## The Program List
 The starting point is the a JSON file, describing the contents of your multicart. You can have multiple ones, but the default one should be named `multicart.json`. Its contents should look like the following:
 
@@ -44,16 +46,6 @@ If you have `make` on your system, you can simply run it, and the included makef
 ```shell
 $ make myowncart.json
 ```
-
-If you don't have `make`, these are the steps you need to take:
-
-- Create the JSON file by hand.
-- Generate the include file with the Python script:
-  
-  `python3 makecart.py multicart.json -o multicart.inc`
-- Assemble everything together:
-  
-  `acme -f plain -o multicart.bin multicart.inc main.asm`
 
 ## The Generated Cartridge
 The generated cartridge will run from all the cartridge slots (i.e.: it can be installed in place of the internal 3+1 ROMs on the Plus/4, or run from an external cartridge configure as C1 or C2). In all cases, it will normally **not** start up by default, it will rather install its own banner on F1 (when installed in place of the 3+1 ROMs) or F2, through which the program menu will be shown, allowing programs to be started.
