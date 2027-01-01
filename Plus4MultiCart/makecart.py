@@ -188,7 +188,7 @@ with open (args.input) as fin:
 		
 		print (f"{i}: {desc} ({prog})", end = "")
 		if compress:
-			filename = os.path.splitext (prog)[0] + ".prx"
+			filename = os.path.splitext (prog.as_posix())[0] + ".prx"
 			exomize (prog, filename)
 			startOffset = 0
 		else:
@@ -211,7 +211,7 @@ with open (args.input) as fin:
 		if startOffset == 0:
 			output.write (f'\t!binary "{filename}"\n')
 		else:
-			output.write (f'\t!binary "{filename}",, 2\n')
+			output.write (f'\t!binary "{filename.as_posix()}",, 2\n')
 		output.write (f"payload{i:02}_end:\n")
 		totsz = end
 	output.write ("\n");
