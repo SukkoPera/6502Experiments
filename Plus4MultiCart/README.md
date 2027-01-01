@@ -45,6 +45,16 @@ If you have `make` on your system, you can simply run it, and the included makef
 $ make myowncart.json
 ```
 
+If you don't have `make`, these are the steps you need to take:
+
+- Create the JSON file by hand.
+- Generate the include file with the Python script:
+  
+  `python3 makecart.py multicart.json -o multicart.inc`
+- Assemble everything together:
+  
+  `acme -f plain -o multicart.bin multicart.inc main.asm`
+
 ## The Generated Cartridge
 The generated cartridge will run from all the cartridge slots (i.e.: it can be installed in place of the internal 3+1 ROMs on the Plus/4, or run from an external cartridge configure as C1 or C2). In all cases, it will normally **not** start up by default, it will rather install its own banner on F1 (when installed in place of the 3+1 ROMs) or F2, through which the program menu will be shown, allowing programs to be started.
 
